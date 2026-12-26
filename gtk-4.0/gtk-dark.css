@@ -1,0 +1,210 @@
+/* ===== Палитра libadwaita (dark) ===== */
+@define-color window_bg_color #222226;
+@define-color window_fg_color #ffffff;
+@define-color view_bg_color #1d1d20;
+@define-color view_fg_color #ffffff;
+@define-color headerbar_bg_color #2e2e32;
+@define-color headerbar_fg_color #ffffff;
+@define-color sidebar_bg_color #2e2e32;
+@define-color popover_bg_color #36363a;
+@define-color dialog_bg_color #36363a;
+@define-color card_bg_color rgba(255,255,255,0.08);
+@define-color destructive_bg_color #c01c28;
+@define-color success_bg_color #26a269;
+@define-color warning_bg_color #cd9309;
+@define-color error_bg_color #c01c28;
+@define-color destructive_color #ff938c;
+@define-color success_color #78e9ab;
+@define-color warning_color #ffc252;
+@define-color error_color #ff938c;
+@define-color borders rgba(255,255,255,0.15);
+
+@define-color accent_bg_color #3584e4;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #81d0ff;
+
+/* Имена для старых приложений */
+@define-color theme_bg_color @window_bg_color;
+@define-color theme_fg_color @window_fg_color;
+@define-color theme_base_color @view_bg_color;
+@define-color theme_text_color @view_fg_color;
+@define-color theme_selected_bg_color @accent_bg_color;
+@define-color theme_selected_fg_color @accent_fg_color;
+
+/* ===== База ===== */
+* { outline: 0 solid transparent; outline-offset: -2px; -gtk-secondary-caret-color: @accent_color; }
+*:focus-visible { outline: 2px solid alpha(@accent_color, 0.5); }
+*:disabled { -gtk-icon-filter: opacity(0.5); }
+label:disabled, button:disabled, entry:disabled, row:disabled { opacity: 0.5; }
+button:disabled label { opacity: 1; }
+selection { background-color: alpha(@accent_bg_color, 0.4); color: @window_fg_color; }
+link, button.link { color: @accent_color; text-decoration: underline; }
+.dim-label, .dimmed { opacity: 0.55; }
+.accent { color: @accent_color; }
+.success { color: @success_color; }
+.warning { color: @warning_color; }
+.error { color: @error_color; }
+.title-1 { font-size: 181%; font-weight: 800; }
+.title-2 { font-size: 136%; font-weight: 800; }
+.title-3 { font-size: 136%; font-weight: 700; }
+.title-4, .heading { font-weight: 700; }
+.caption { font-size: 82%; }
+.monospace { font-family: monospace; }
+
+/* ===== Окна ===== */
+window, .background { background-color: @window_bg_color; color: @window_fg_color; }
+window.csd { border-radius: 15px; box-shadow: 0 3px 12px 4px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.07); }
+window.csd.maximized, window.csd.fullscreen, window.csd.tiled { border-radius: 0; box-shadow: none; }
+window.dialog, window.messagedialog { background-color: @dialog_bg_color; }
+
+headerbar { min-height: 46px; padding: 0; background-color: @headerbar_bg_color; color: @headerbar_fg_color; box-shadow: 0 1px rgba(0,0,6,0.36); }
+headerbar:backdrop > windowhandle { opacity: 0.5; }
+headerbar > windowhandle > box { padding: 6px; }
+headerbar stackswitcher > button { min-height: 24px; margin: 0 2px; padding: 5px 12px; border-radius: 9px; }
+headerbar stackswitcher > button:checked { background-color: alpha(currentColor, 0.1); }
+headerbar .title { font-weight: 700; }
+headerbar .subtitle { font-size: 82%; opacity: 0.55; }
+
+windowcontrols { border-spacing: 3px; }
+windowcontrols > button { min-width: 24px; min-height: 24px; padding: 5px; background: none; box-shadow: none; }
+windowcontrols > button > image { min-width: 16px; min-height: 16px; padding: 4px; border-radius: 100%; background-color: alpha(currentColor, 0.1); }
+windowcontrols > button:hover > image { background-color: alpha(currentColor, 0.15); }
+windowcontrols > button:active > image { background-color: alpha(currentColor, 0.3); }
+
+headerbar windowcontrols > button, headerbar windowcontrols > button:hover, headerbar windowcontrols > button:active { min-width: 24px; min-height: 24px; padding: 5px; background: none; }
+
+/* ===== Кнопки ===== */
+button { min-height: 24px; min-width: 16px; padding: 5px 10px; border: none; border-radius: 9px; font-weight: 700; color: inherit; background-color: alpha(currentColor, 0.1); transition: background 200ms ease-out; }
+button:hover { background-color: alpha(currentColor, 0.15); }
+button:active { background-color: alpha(currentColor, 0.3); }
+button:checked { background-color: alpha(currentColor, 0.3); }
+button.image-button { min-width: 24px; padding: 5px; }
+button.flat, headerbar button, .toolbar button, menubutton.flat > button { background-color: transparent; }
+button.flat:hover, headerbar button:hover, .toolbar button:hover, menubutton.flat > button:hover { background-color: alpha(currentColor, 0.07); }
+button.flat:active, headerbar button:active, .toolbar button:active { background-color: alpha(currentColor, 0.16); }
+button.flat:checked, headerbar button:checked, .toolbar button:checked { background-color: alpha(currentColor, 0.1); }
+button.suggested-action { background-color: @accent_bg_color; color: @accent_fg_color; }
+button.destructive-action { background-color: @destructive_bg_color; color: white; }
+button.suggested-action:hover, button.destructive-action:hover { background-image: linear-gradient(alpha(white, 0.1), alpha(white, 0.1)); }
+button.suggested-action:active, button.destructive-action:active { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)); }
+button.pill { padding: 10px 32px; border-radius: 9999px; }
+button.circular { min-width: 34px; min-height: 34px; padding: 0; border-radius: 9999px; }
+
+.linked:not(.vertical) > *:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.linked:not(.vertical) > *:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 1px; }
+.linked.vertical > *:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; }
+.linked.vertical > *:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 1px; }
+dropdown:not(:first-child) > button { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+/* ===== Поля ввода ===== */
+entry, spinbutton { min-height: 34px; padding: 0 9px; border-radius: 9px; background-color: alpha(currentColor, 0.1); }
+entry:focus-within, spinbutton:focus-within { outline: 2px solid alpha(@accent_color, 0.5); }
+entry > image { margin: 0 3px; opacity: 0.7; }
+entry.error { color: @error_color; }
+spinbutton { padding: 0; }
+spinbutton > text { padding: 0 9px; }
+spinbutton > button { border-radius: 0; background-color: transparent; }
+entry > progress > trough > progress { border-bottom: 2px solid @accent_bg_color; }
+
+textview, textview > text, .view, listview, columnview, gridview { background-color: @view_bg_color; color: @view_fg_color; }
+
+/* ===== Check / Radio / Switch ===== */
+checkbutton { border-spacing: 6px; }
+check, radio { min-width: 14px; min-height: 14px; padding: 3px; border-radius: 6px; box-shadow: inset 0 0 0 2px alpha(currentColor, 0.15); -gtk-icon-size: 14px; }
+radio { border-radius: 100%; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate { background-color: @accent_bg_color; color: @accent_fg_color; box-shadow: none; }
+check:checked { -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); }
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+check:indeterminate, radio:indeterminate { -gtk-icon-source: -gtk-icontheme("list-remove-symbolic"); }
+
+switch { padding: 3px; border-radius: 9999px; background-color: alpha(currentColor, 0.15); }
+switch:checked { background-color: @accent_bg_color; }
+switch > slider { min-width: 20px; min-height: 20px; border-radius: 100%; background-color: #d2d2d2; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+switch:checked > slider { background-color: white; }
+switch > image { opacity: 0; }
+
+/* ===== Scale / Progress / Level ===== */
+scale { padding: 12px; }
+scale > trough { min-width: 10px; min-height: 10px; border-radius: 99px; background-color: alpha(currentColor, 0.15); }
+scale > trough > highlight { border-radius: 99px; background-color: @accent_bg_color; }
+scale > trough > slider { min-width: 20px; min-height: 20px; margin: -5px; border-radius: 100%; background-color: #d2d2d2; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+scale > trough > slider:hover { background-color: white; }
+
+progressbar > trough, levelbar > trough { min-width: 8px; min-height: 8px; border-radius: 99px; background-color: alpha(currentColor, 0.15); }
+progressbar.vertical > trough, progressbar.vertical > trough > progress { min-width: 8px; }
+progressbar > trough > progress { min-height: 8px; border-radius: 99px; background-color: @accent_bg_color; }
+levelbar block { min-width: 8px; min-height: 8px; border-radius: 99px; }
+levelbar block.filled { background-color: @accent_bg_color; }
+levelbar block.low { background-color: @warning_bg_color; }
+levelbar block.full { background-color: @success_bg_color; }
+
+/* ===== Списки и боковые панели ===== */
+list { background-color: @view_bg_color; }
+row { transition: background 200ms ease-out; }
+row.activatable:hover, listview > row:hover, columnview > listview > row:hover { background-color: alpha(currentColor, 0.07); }
+row.activatable:active { background-color: alpha(currentColor, 0.16); }
+row:selected, gridview > child:selected, flowbox > flowboxchild:selected { background-color: alpha(@accent_bg_color, 0.25); }
+
+.navigation-sidebar, .sidebar, stacksidebar list, placessidebar list { background-color: @sidebar_bg_color; }
+.navigation-sidebar { padding: 6px 0; }
+.navigation-sidebar > row { min-height: 36px; margin: 0 6px 2px; padding: 0 8px; border-radius: 9px; }
+.navigation-sidebar > row:selected { background-color: alpha(currentColor, 0.1); }
+
+.card, list.boxed-list { border-radius: 12px; background-color: @card_bg_color; box-shadow: 0 0 0 1px rgba(0,0,6,0.03), 0 1px 3px 1px rgba(0,0,6,0.07), 0 2px 6px 2px rgba(0,0,6,0.07); }
+list.boxed-list > row { min-height: 50px; padding: 0 12px; border-bottom: 1px solid rgba(0,0,6,0.36); }
+list.boxed-list > row:first-child { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+list.boxed-list > row:last-child { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-bottom: none; }
+
+treeview.view > header > button, columnview > header > button { border-radius: 0; background-color: transparent; border-bottom: 1px solid @borders; }
+
+/* ===== Вкладки ===== */
+notebook > header { background-color: @headerbar_bg_color; padding: 3px; border-radius: 12px; }
+notebook > header.top { margin-bottom: 4px; }
+notebook > header.bottom { margin-top: 4px; }
+notebook > header.left { margin-right: 4px; }
+notebook > header.right { margin-left: 4px; }
+notebook > header > tabs > tab { min-height: 28px; margin: 3px; padding: 3px 12px; border-radius: 9px; font-weight: 700; }
+notebook > header > tabs > tab:hover { background-color: alpha(currentColor, 0.07); }
+notebook > header > tabs > tab:checked { background-color: alpha(currentColor, 0.1); }
+stackswitcher > button:checked { background-color: alpha(currentColor, 0.2); }
+
+/* ===== Popover / меню / tooltip ===== */
+popover, popover.background { background: transparent; border: none; box-shadow: none; }
+popover > contents, popover > arrow { background-color: @popover_bg_color; color: white; border: 1px solid rgba(255,255,255,0.07); box-shadow: 0 2px 8px 2px rgba(0,0,6,0.2); }
+popover > contents { padding: 8px; border-radius: 15px; }
+popover.menu > contents { padding: 0; }
+popover.menu box.inline-buttons { padding: 0 6px; }
+popover.menu viewport > stack > box, popover.menu > contents > stack > box { padding: 6px; }
+popover modelbutton { min-height: 32px; padding: 0 12px; border-radius: 9px; }
+popover modelbutton:hover, popover modelbutton:selected { background-color: alpha(currentColor, 0.1); }
+popover listview, popover list { background: none; }
+popover listview > row { border-radius: 9px; min-height: 32px; }
+tooltip, tooltip.background { padding: 6px 10px; border-radius: 9px; background-color: rgba(0,0,6,0.8); color: white; border: 1px solid rgba(255,255,255,0.1); }
+
+popover modelbutton > accelerator { margin-left: 18px; opacity: 0.55; }
+popover modelbutton > check, popover modelbutton > radio { margin-right: 6px; }
+
+/* ===== Scrollbar ===== */
+scrollbar > range > trough > slider { min-width: 8px; min-height: 8px; border: 4px solid transparent; border-radius: 99px; background-clip: padding-box; background-color: alpha(currentColor, 0.2); }
+scrollbar > range > trough > slider:hover { background-color: alpha(currentColor, 0.4); }
+scrollbar.vertical > range > trough > slider { min-height: 40px; }
+scrollbar.horizontal > range > trough > slider { min-width: 40px; }
+
+/* ===== Прочее ===== */
+separator { min-width: 1px; min-height: 1px; background-color: @borders; }
+paned > separator { background-color: rgba(0,0,6,0.36); }
+.toolbar { padding: 6px; border-spacing: 6px; }
+.osd { background-color: rgba(0,0,6,0.7); color: white; border-radius: 9px; }
+infobar > revealer > box { padding: 6px; background-color: alpha(@accent_bg_color, 0.2); }
+calendar { padding: 6px; border-radius: 12px; background-color: @card_bg_color; }
+calendar > grid > label.day-number { min-width: 28px; min-height: 28px; border-radius: 99px; }
+calendar > grid > label.today { box-shadow: inset 0 0 0 2px alpha(@accent_bg_color, 0.6); }
+calendar > grid > label.day-number:selected { background-color: @accent_bg_color; color: @accent_fg_color; }
+expander-widget > box > title > expander, treeexpander > expander { min-width: 16px; min-height: 16px; -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
+expander-widget > box > title > expander:checked, treeexpander > expander:checked { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
+
+/* системная рамка окон (XWayland) */
+headerbar.default-decoration, .titlebar.default-decoration,
+headerbar.default-decoration:backdrop, .titlebar.default-decoration:backdrop {
+  background-color: @headerbar_bg_color; background-image: none; color: @headerbar_fg_color;
+}

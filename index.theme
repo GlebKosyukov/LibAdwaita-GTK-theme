@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Adw-Dark-Accent
+Comment=libadwaita-like dark GTK4 theme with accent color
+
+[X-GNOME-Metatheme]
+GtkTheme=Adw-Dark-Accent
