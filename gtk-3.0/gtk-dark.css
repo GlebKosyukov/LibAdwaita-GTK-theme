@@ -197,3 +197,12 @@ headerbar.default-decoration, .titlebar.default-decoration,
 headerbar.default-decoration:backdrop, .titlebar.default-decoration:backdrop {
   background-color: @headerbar_bg_color; background-image: none; color: @headerbar_fg_color;
 }
+
+/* скруглённые диалоги */
+dialog decoration, messagedialog decoration { border-radius: 15px; }
+messagedialog .titlebar, dialog .titlebar { border-radius: 15px 15px 0 0; }
+messagedialog.background, messagedialog.background > box { border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; }
+messagedialog .dialog-action-box, messagedialog .dialog-action-area { padding: 6px; border-radius: 0 0 15px 15px; }
+messagedialog.background .dialog-action-area.linked > button:not(:only-child) { border-radius: 9px; margin: 0 3px; }
+/* заголовок не скругляется снизу */
+window.background.csd > box.titlebar, messagedialog.background > box.titlebar { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
