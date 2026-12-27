@@ -208,3 +208,9 @@ headerbar.default-decoration, .titlebar.default-decoration,
 headerbar.default-decoration:backdrop, .titlebar.default-decoration:backdrop {
   background-color: @headerbar_bg_color; background-image: none; color: @headerbar_fg_color;
 }
+
+/* скруглённые диалоги */
+window.dialog.csd, window.messagedialog.csd { border-radius: 15px; }
+window.dialog headerbar, window.messagedialog .titlebar { border-radius: 15px 15px 0 0; }
+window.dialog .dialog-action-area { padding: 6px; border-spacing: 6px; }
+window.dialog .dialog-action-area.linked > button:not(:only-child) { border-radius: 9px; margin: 0; }
